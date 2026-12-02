@@ -30,10 +30,23 @@ Deadline: 2026-12-03T14:20:00Z (21:20 WIB). Blind round-1 cutoff: 2026-12-03T00:
 10. Koreksi: README sempat menulis "109 characters" — salah hitung manual; angka benar 116 (terverifikasi program), sudah diperbaiki.
 
 ## Git / GitHub
-- (diisi setelah push; bila git/gh tertahan execution-risk check, catat di sini dan STOP)
+- Repo dibuat via gh (login epanpai, HTTPS): https://github.com/epanpai/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6
+- Commit b8ce354164fa2ce91947bda04014d64329b05a51 ("The Most Honest Warning Label for Humans — make.fun entry"), 6 file, push main OK.
+- Verifikasi GitHub API: public, created_at 2026-12-02T17:32:40Z (setelah buka 17:16:37Z ✓), pushed_at 2026-12-02T17:32:46Z, homepage https://make.fun/bounty/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6, topics ["makefun"], ls-remote HEAD = b8ce354... ✓
+- Git/gh TIDAK tertahan execution-risk check (hanya hasil exec cat entry lama #234 yang sempat ditandai; semua langkah git/gh/kit jalan normal).
 
 ## Cek kuota (kit CLI)
-- (diisi setelah check; JANGAN submit — seal oleh parent)
+- `status --competition` CLI butuh API key (tidak ada ~/.makefun/credentials); kuota dicek via pola entry sebelumnya: mfget.sh /api/competitions/<slug>/quota (HTTP 200).
+- can_submit TRUE; entries_made 0; day cap 5, left 5 (resets 2026-12-03T00:00:00Z); limit 50 left 50; hard limit 40 left 40; entry_fee null (GRATIS).
+- blind_round_slot available, interval_ends_at 2026-12-03T00:17:44.666Z (07:17:44 WIB) — submit sebelum itu agar masuk ronde 1.
+- File: ~/workspace/makefun/u-hamsyh-the-most-honest-warning-label-for-humans-2cdf4de6-quota.json (juga disalin ke quota.json di repo, gitignored).
+
+## Kit check (tanpa transcripts — bundle oleh parent)
+- `node cli/makefun.mjs check --kit . --repo <entry>` (2026-12-02T17:33:59Z): 4 passed, 1 failed, 14 skipped, 5 checked at submission.
+- PASS: competition_open, snapshot (6 file, 10.355 byte, dalam caps), license_osi (MIT), entrypoint (main.py → python3.13, diterima).
+- FAIL: transcripts_present (tidak ada transcripts — wajar; parent bundle setelah subagent selesai).
+- At submission (dicek saat submit): repo_public, repo_owner (.makefun/owner.json sudah di-commit), repo_created_after_open, commit_in_repo (b8ce354 sudah ter-push), duplicate_snapshot.
 
 ## Status akhir
-- (diisi di laporan akhir)
+- Entry SELESAI dibangun + terverifikasi lokal + ter-push. STOP sebelum seal sesuai brief: bundle/check/submit oleh parent.
+- Seal yang tertahan: TIDAK ADA blocker dari sisi builder — kuota bisa, repo lolos check repo-side, entry deterministik. Satu-satunya yang belum: bundle transcripts + check ulang + submit (tugas parent).
